@@ -76,12 +76,6 @@ match.file_patterns = ["**/LICENSE.md"]
 match.rules = ["markdownlint:MD041"]
 set.ignored = true
 
-# tsconfig.base.json sets noPropertyAccessFromIndexSignature, so tsc requires
-# the bracket access this rule asks to replace.
-[[triage]]
-match.rules = ["biome:lint/complexity/useLiteralKeys"]
-set.ignored = true
-
 # Shell scripts here use 2-space indents, and shfmt defaults to tabs.
 [plugins.definitions.shfmt.drivers.format]
 script = "shfmt -w -s -i 2 ${target}"
