@@ -217,11 +217,12 @@ jobs:
       - name: Find dead code
         run: npx knip --exclude exports,types
 
-  # The required status check on main, with the same name in every Qlty repo.
-  # List every job in this workflow under `needs`. `always()` keeps this job
-  # from being skipped, because GitHub counts a skipped required check as
-  # passing.
-  ci-passed:
+  # The required status check on main. Every Qlty repo gives this job the
+  # same name, so one org ruleset can require it. List every job in this
+  # workflow under `needs`. `always()` keeps this job from being skipped,
+  # because GitHub counts a skipped required check as passing.
+  type-check-dead-code-tests:
+    name: Type check, dead code and tests
     if: ${{ always() }}
     needs:
       - test-shared
