@@ -1,0 +1,18 @@
+{
+  // Strict type-checking settings for repos that use the qlty-source config.
+  // Copy this file to the repo root unchanged, and have each tsconfig.json
+  // extend it, directly or through a base tsconfig the repo already has:
+  //   "extends": "./tsconfig.strict.json"
+  // A tsconfig can add stricter settings, but not turn off or loosen these.
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false
+  }
+}

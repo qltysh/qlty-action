@@ -194,10 +194,34 @@ jobs:
           skip-errors: false
           oidc: true
 
-  # The required status check on main. List every job in this workflow under
-  # `needs`. `always()` keeps this job from being skipped, because GitHub
-  # counts a skipped required check as passing.
-  tests-passed:
+  dead-code:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4.4.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4.4.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install Dependencies (workspace root)
+        run: npm ci --ignore-scripts
+
+      # Unused exports and types are left out until the existing ones are
+      # removed. Then this runs knip with no flags, reporting every issue type.
+      - name: Find dead code
+        run: npx knip --exclude exports,types
+
+  # The required status check on main, with the same name in every Qlty repo.
+  # List every job in this workflow under `needs`. `always()` keeps this job
+  # from being skipped, because GitHub counts a skipped required check as
+  # passing.
+  ci-passed:
     if: ${{ always() }}
     needs:
       - test-shared
@@ -205,6 +229,7 @@ jobs:
       - test-fmt
       - test-coverage
       - test-windows-coverage
+      - dead-code
     runs-on: ubuntu-latest
     permissions: {}
 
