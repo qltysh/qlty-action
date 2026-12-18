@@ -12,7 +12,7 @@
     "@vitest/coverage-istanbul": "^4.1.12",
     "esbuild": "^0.25.3",
     "knip": "^6.56.2",
-    "typescript": "^5.8.3",
+    "typescript": "^7.0.2",
     "vitest": "^4.1.12"
   },
   "overrides": {
