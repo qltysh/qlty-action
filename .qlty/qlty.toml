@@ -71,10 +71,6 @@ mode = "comment"
 name = "ripgrep"
 mode = "comment"
 
-[[plugin]]
-name = "eslint"
-package_file = ".qlty/configs/package.json"
-
 [[triage]]
 match.file_patterns = ["**/LICENSE.md"]
 match.rules = ["markdownlint:MD041"]
