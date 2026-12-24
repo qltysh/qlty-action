@@ -10,8 +10,8 @@
   "devDependencies": {
     "@types/node": "^22.15.3",
     "@vitest/coverage-istanbul": "^4.1.12",
-    "esbuild": "^0.25.3",
-    "knip": "^6.56.2",
+    "esbuild": "^0.28.2",
+    "knip": "^6.57.0",
     "typescript": "^5.8.3",
     "vitest": "^4.1.12"
   },
